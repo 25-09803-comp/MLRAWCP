@@ -1,0 +1,5 @@
+method,train RMSE,test RMSE
+normal equation (solve) — unreliable,5.410384608328329e-14,154.44343142884662
+pinv / min-norm SVD solution,4.2936101021560086e-14,18.34976903065113
+"Ridge (lambda=17.8, CV on the 40 training rows)",1.0486083724238222,6.964888489673409
+reference: OLS on the 8 real features only (same 40 rows),1.9760369713923278,2.9723382503554214

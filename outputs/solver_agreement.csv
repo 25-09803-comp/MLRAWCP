@@ -1,0 +1,3 @@
+model,rank(X_b),cols,cond(X_b^T X_b),max|lstsq - pinv|,max|normal eq - lstsq|
+Model A: full (p=8),8,9,2.7346054319497764e+16,1.7763568394002505e-14,
+Model B: PCA (k=5),6,6,4.759970444655856,4.440892098500626e-15,7.105427357601002e-15

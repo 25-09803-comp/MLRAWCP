@@ -1,0 +1,9 @@
+Feature,Code,Meaning / unit,Type,Missing %,Distinct values,Hypothesis (edit me)
+Relative_Compactness,X1,Compactness of the shape relative to the most compact one (dimensionless),Numeric (continuous),0.0,12,"Changes exposed surface per volume, so should shift heating demand; direction to check"
+Surface_Area,X2,Total exterior surface area (m²),Numeric (continuous),0.0,12,More envelope area -> more heat exchange with outside; strongly tied to X1 (compactness)
+Wall_Area,X3,Wall area (m²),Numeric (continuous),0.0,7,Part of the envelope; related to X2 and X4 through geometry
+Roof_Area,X4,Roof area (m²),Numeric (continuous),0.0,4,Part of the envelope; related to X2 and X3 through geometry
+Overall_Height,X5,Overall building height (m; 2 distinct values),Numeric (discrete),0.0,2,Taller building changes volume and envelope proportions; likely very influential
+Orientation,X6,"Orientation, integer code 2-5 (categorical code treated as numeric)",Integer-coded category,0.0,4,Direction of exposure; I expect a weak effect (symmetric designs)
+Glazing_Area,X7,"Glazing area as a fraction of floor area (0, 0.10, 0.25, 0.40)",Numeric (discrete),0.0,4,Windows change heat loss and solar gain; direction uncertain
+Glazing_Area_Distribution,X8,"Glazing-area distribution, integer code 0-5 (categorical code treated as numeric)",Integer-coded category,0.0,6,Where the glazing sits; I expect a weaker effect than glazing area

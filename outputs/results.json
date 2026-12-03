@@ -1,0 +1,307 @@
+{
+  "data_source": "local copy energy_efficiency.csv",
+  "n_samples": 768,
+  "n_features": 8,
+  "feature_names": [
+    "Relative_Compactness",
+    "Surface_Area",
+    "Wall_Area",
+    "Roof_Area",
+    "Overall_Height",
+    "Orientation",
+    "Glazing_Area",
+    "Glazing_Area_Distribution"
+  ],
+  "target": "Heating_Load (Y1)",
+  "seed": 42,
+  "n_train": 614,
+  "n_test": 154,
+  "test_fraction": 0.2,
+  "XtX_shape": [
+    8,
+    8
+  ],
+  "XtX_offdiag_names": [
+    "Wall_Area",
+    "Roof_Area"
+  ],
+  "XtX_offdiag_value": 34326496.75,
+  "XtX_offdiag_corr": -0.2820433390085286,
+  "rank_one_update_ok_raw": true,
+  "rank_X_train": 7,
+  "rank_tol": 2.6039743632892883e-09,
+  "singular_values_raw": [
+    19099.768684351733,
+    1426.4834410688286,
+    40.827720739769084,
+    33.14879349540524,
+    25.633965332185397,
+    3.220853219295238,
+    1.4490851850966109,
+    1.764783444369441e-12
+  ],
+  "null_space_dim": 1,
+  "geometry_relation_residual": 0.0,
+  "high_corr_pairs": [
+    [
+      "Relative_Compactness",
+      "Surface_Area",
+      -0.9920202160957112
+    ],
+    [
+      "Roof_Area",
+      "Overall_Height",
+      -0.9728198121294913
+    ]
+  ],
+  "rank_with_constructed_dependent_col": 7,
+  "mu": [
+    0.762671009771987,
+    672.9519543973942,
+    318.65960912052117,
+    177.14617263843647,
+    5.232899022801303,
+    3.473941368078176,
+    0.23070032573290075,
+    2.8436482084690553
+  ],
+  "sigma": [
+    0.10566359515416696,
+    88.15762737115148,
+    42.81399426477349,
+    45.039446070007855,
+    1.7513431991492203,
+    1.128803566103092,
+    0.13330899025973358,
+    1.551187635315594
+  ],
+  "ddof": 1,
+  "sample_x_raw": [
+    0.98,
+    514.5,
+    294.0,
+    110.25,
+    7.0,
+    3.0,
+    0.0,
+    0.0
+  ],
+  "sample_z": [
+    2.056801019413756,
+    -1.7973709039411565,
+    -0.5759707671286023,
+    -1.4852796487429092,
+    1.0089975386075853,
+    -0.4198616856911059,
+    -1.7305683981508975,
+    -1.8332071141674013
+  ],
+  "inverse_roundtrip_ok": true,
+  "det_G": 253.51176708493156,
+  "logdet_G": 5.535410240434926,
+  "sign_G": 1,
+  "rank_X_std": 7,
+  "cond_G": 2.2042962922058236e+16,
+  "cond_X_std": 4251821141405090.5,
+  "eigvals_G": [
+    -2.2737367559165716e-13,
+    2.65557018749724,
+    32.10131751307712,
+    478.1346234831216,
+    612.6081099291662,
+    746.0352478568142,
+    756.5584546840217,
+    2275.9066763463134
+  ],
+  "numerically_singular": true,
+  "ill_conditioned": true,
+  "explicit_inverse_status": "returned, residual 1.403e+01, max|G^-1| 5.794e+13",
+  "stability_demo": {
+    "naive (invert every singular value)": {
+      "rel. change in y": 0.004069899763573518,
+      "rel. change in beta": 0.019646775851344677,
+      "rel. change in fitted values": 0.00042628152383301785,
+      "max |beta|": 206138144171622.03
+    },
+    "truncated SVD / lstsq (tolerance cut)": {
+      "rel. change in y": 0.004069899763573518,
+      "rel. change in beta": 0.0014345613535055124,
+      "rel. change in fitted values": 0.0001609412226671596,
+      "max |beta|": 22.193413680781795
+    }
+  },
+  "eigvals": [
+    3.712735197954835,
+    1.2341899750147165,
+    1.2170232428333028,
+    0.9993607013526368,
+    0.7799912291731176,
+    0.05236756527418843,
+    0.004332088397222562,
+    1.1102230240585604e-16
+  ],
+  "evr": [
+    0.4640918997443533,
+    0.15427374687683917,
+    0.15212790535416248,
+    0.12492008766907929,
+    0.09749890364663946,
+    0.006545945659273538,
+    0.0005415110496528189,
+    1.3877787800731971e-17
+  ],
+  "cum_var": [
+    0.4640918997443533,
+    0.6183656466211924,
+    0.7704935519753549,
+    0.8954136396444341,
+    0.9929125432910736,
+    0.9994584889503472,
+    1.0,
+    1.0
+  ],
+  "eig_residuals": [
+    1.429298456349234e-15,
+    3.015825618693614e-16,
+    3.352282987084999e-16,
+    3.5868527924993723e-16,
+    4.817753824763766e-16,
+    8.227939231459054e-16,
+    8.063950184120203e-16,
+    4.136581840214822e-16
+  ],
+  "orth_err_F": 1.5315490914583955e-15,
+  "pc1_variance_pct": 46.40918997443533,
+  "min_eigenvalue": 1.1102230240585604e-16,
+  "pc1_top_loadings": {
+    "Roof_Area": 0.504563454026513,
+    "Surface_Area": 0.5018830614101328,
+    "Relative_Compactness": -0.4963310374199762
+  },
+  "recon_err_F": 2.4866497120897662e-15,
+  "recon_err_max": 8.881784197001252e-16,
+  "k": 5,
+  "k90": 5,
+  "k99": 5,
+  "cum_var_at_k": 0.9929125432910736,
+  "rel_loss_train": 0.0841870340903293,
+  "rel_loss_test": 0.08622943306363114,
+  "corr_pc_y": [
+    -0.7889043623594086,
+    0.4645353251244404,
+    0.1364477706989485,
+    -0.006884602044401046,
+    0.14351301348238682,
+    0.18530408533969525,
+    -0.03790971167340992,
+    -0.10208055931591974
+  ],
+  "nullspace_prediction_invariance": 1.4210854715202004e-14,
+  "results": {
+    "Mean baseline": {
+      "Predictors": 0,
+      "Test RMSE (kWh/m^2)": 10.34095774824126,
+      "Test R2": -0.00302004489127472,
+      "Test MAE": 9.523356021828334,
+      "Train RMSE": 10.018863301701654,
+      "Train R2": 0.0
+    },
+    "Full standardised OLS": {
+      "Predictors": 8,
+      "Test RMSE (kWh/m^2)": 2.789421741110981,
+      "Test R2": 0.9270178844834387,
+      "Test MAE": 1.9225605165676445,
+      "Train RMSE": 2.9517535470665712,
+      "Train R2": 0.9131992884337328
+    },
+    "PCA-reduced OLS": {
+      "Predictors": 5,
+      "Test RMSE (kWh/m^2)": 3.278331486181388,
+      "Test R2": 0.8991922748123186,
+      "Test MAE": 2.327016096490987,
+      "Train RMSE": 3.507682049241632,
+      "Train R2": 0.8774245381509923
+    },
+    "Ridge (optional)": {
+      "Predictors": 8,
+      "Test RMSE (kWh/m^2)": 2.789608171916526,
+      "Test R2": 0.9270081286483368,
+      "Test MAE": 1.919931594150697,
+      "Train RMSE": 2.9519718772992514,
+      "Train R2": 0.9131864473071777
+    }
+  },
+  "lambda_ridge": 0.25118864315095824,
+  "beta_full": [
+    22.19341368078177,
+    -6.7423854995851435,
+    -3.5893319662827894,
+    0.6695952249537248,
+    -3.8310310874983093,
+    7.564019578718949,
+    -0.02339754750264989,
+    2.674325025361725,
+    0.27386940414401484
+  ],
+  "beta_pca": [
+    22.193413680781788,
+    -4.105346036127806,
+    4.192761291973625,
+    1.2401933767087812,
+    -0.06905420142005493,
+    1.6293666528594486
+  ],
+  "boot_ci_full": [
+    2.341829687798121,
+    3.2064740931492404
+  ],
+  "boot_ci_pca": [
+    2.7133623741781814,
+    3.8177529534544683
+  ],
+  "boot_ci_diff": [
+    -0.8438547281457915,
+    -0.12676234716445448
+  ],
+  "boot_diff_significant": true,
+  "trace_yhat_full": 22.593253540655322,
+  "trace_yhat_pca": 26.838124333574218,
+  "trace_y_actual": 15.55,
+  "p_gg_n_demo": {
+    "normal equation (solve) \u2014 unreliable": {
+      "train RMSE": 5.410384608328329e-14,
+      "test RMSE": 154.44343142884662
+    },
+    "pinv / min-norm SVD solution": {
+      "train RMSE": 4.2936101021560086e-14,
+      "test RMSE": 18.34976903065113
+    },
+    "Ridge (lambda=17.8, CV on the 40 training rows)": {
+      "train RMSE": 1.0486083724238222,
+      "test RMSE": 6.964888489673409
+    },
+    "reference: OLS on the 8 real features only (same 40 rows)": {
+      "train RMSE": 1.9760369713923278,
+      "test RMSE": 2.9723382503554214
+    }
+  },
+  "pggn_n": 40,
+  "pggn_p": 128,
+  "integrity_checks": {
+    "Task is supervised regression with a continuous target": true,
+    "Dataset source/license documented in `provenance`": true,
+    "Train/test indices disjoint and exhaustive": true,
+    "Cooling Load (Y2) excluded from features": true,
+    "mu, sigma equal TRAIN-only statistics": true,
+    "Standardised train has mean 0 / std 1; test does not (train stats reused)": true,
+    "C, V, k recomputable from TRAIN data alone": true,
+    "Same V_k applied to train and test": true,
+    "Coefficients fit on TRAIN rows only (refit reproduces them)": true,
+    "Ridge lambda tuned by CV inside TRAIN only": true,
+    "Both full and PCA OLS evaluated on the SAME test set": true,
+    "Eigenpair + reconstruction residuals reported": true,
+    "Stable (SVD/lstsq) fitting used; normal equation only as a check": true,
+    "Test RMSE and R^2 reported in kWh/m^2": true,
+    "Required figures saved to figures/ (scree+cumulative, PC1-PC2, pred-vs-actual, residuals)": true
+  }
+}

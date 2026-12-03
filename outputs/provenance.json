@@ -1,0 +1,13 @@
+{
+  "Dataset": "Energy Efficiency",
+  "Source": "UCI Machine Learning Repository, https://archive.ics.uci.edu/dataset/242/energy+efficiency",
+  "Citation": "Tsanas, A. & Xifara, A. (2012). Energy Efficiency [Dataset]. UCI ML Repository. https://doi.org/10.24432/C51307",
+  "Paper": "Tsanas & Xifara (2012), Energy and Buildings, vol. 49, pp. 560-567",
+  "License": "CC BY 4.0 (verify on the dataset page before submitting)",
+  "Unit of observation": "One simulated building design (12 base shapes varied in orientation and glazing)",
+  "Target": "Heating Load (Y1), continuous, in kWh/m\u00b2 (a simulated energy-demand quantity)",
+  "Data generation": "Simulated in Ecotect, not measured in real buildings",
+  "Personal data": "None",
+  "Key limitations": "Only 12 base shapes (low diversity); simulated; categorical codes treated as numeric; may not transfer to real buildings, climates, or occupants",
+  "Intended use": "Educational demonstration and fast design-screening surrogate; not a compliance tool"
+}

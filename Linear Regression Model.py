@@ -983,7 +983,7 @@ pgn
 
 # %% [markdown]
 # ---
-# # Integrity audit, results export & draft answers
+# # Integrity audit and results export
 
 # %%
 # Programmatic leakage audit (rubric "critical checks")
@@ -1010,43 +1010,6 @@ for name_, ok in checks.items():
 R["integrity_checks"] = checks
 if USE_SYNTHETIC:
     print("\n(!) These checks were run on SYNTHETIC data - rerun on the real dataset.")
-
-# %%
-# Draft answers with YOUR numbers filled in. These are STARTING POINTS: rewrite in your own words,
-# add domain interpretation, and verify every claim. Do not submit them unedited.
-res = R["results"]
-bestm = "Full standardised OLS" if res["Full standardised OLS"]["Test RMSE (kWh/m^2)"] <= res["PCA-reduced OLS"]["Test RMSE (kWh/m^2)"] else "PCA-reduced OLS"
-fmt = lambda v: f"{v:.4g}"
-D = {
- "Q3":  f"n = {n_samples} samples and p = {p} features (n_train = {n_train}, n_test = {len(test_idx)}).",
- "Q5":  f"n = {n_samples}, p = {p}. Each row of X is one simulated building design; each column is one design feature ({', '.join(feature_names)}).",
- "Q6":  f"X^T X is {p} x {p} (features x features), symmetric. This shape is independent of n and is the matrix we later invert/solve/eigen-decompose.",
- "Q7":  f"(X^T X)[{i},{j}] = {entry:,.1f} sums {i_name} x {j_name} over {n_train} training buildings (raw, uncentred second moment, area^2); the Pearson correlation of the two features is {corr_ij:.3f}.",
- "Q8":  "A new sample adds one row to X. X^T X keeps its p x p shape and changes by the rank-one matrix x x^T (verified numerically). Use the standardised z for the update after preprocessing.",
- "Q9":  f"The raw feature space is R^{p}.",
- "Q10": f"rank(X_train) = {rank_X} vs p = {p} (tolerance {tol_r:.2e}). " + ("Full column rank: features are linearly independent." if rank_X == p else f"Rank deficient by {p-rank_X}: the features are exactly linearly dependent (e.g. Surface_Area = Wall_Area + 2*Roof_Area; residual {geom_res:.1e})."),
- "Q13": f"Standardisation z = (x - mu) M, with M = diag(1/sigma) ({p} x {p}); mu and sigma computed from the training set only (ddof=1).",
- "Q14": "See outputs/before_after_sample.csv for the raw vector x and the transformed vector z for the first test sample.",
- "Q15": f"M is invertible (det = {np.linalg.det(M):.3e}, no zero-variance feature); inverse M^-1 = diag(sigma), so a prediction in standardised units can be mapped back (x = z M^-1 + mu).",
- "Q17": f"det(G) = {det_G:.4e}; log|det| = {logdet:.3f} (sign {sign:+.0f})." + (" NOTE: G is numerically singular, so this value is round-off noise (smallest eigenvalue %.1e), not evidence of invertibility." % eig_G.min() if near_singular else ""),
- "Q18": f"rank(X_std) = {rank_G}/{p}, cond(G) = {cond_G:.3e}. " + verdict,
- "Q20": f"cond(G) = {cond_G:.3e} (= cond(X)^2). A large condition number means tiny perturbations in y/X can be amplified by up to ~that factor in beta (see outputs/stability_demo.csv); the determinant alone cannot tell you this.",
- "Q21": f"I decomposed C = cov(X_train_std), a {p} x {p} symmetric matrix (here the training correlation matrix). Symmetry guarantees real eigenvalues and orthonormal eigenvectors (spectral theorem) and lets us use np.linalg.eigh.",
- "Q22": f"Eigenvalues (desc.): {np.array2string(eigvals, precision=4)}. The largest explains {100*evr[0]:.2f}% of the total variance.",
- "Q23": f"max ||Cv - lambda v||_2 over all {p} eigenpairs = {residuals.max():.2e} (floating-point round-off).",
- "Q24": "PC1 top loadings: " + ", ".join(f"{a} ({b:+.2f})" for a, b in R["pc1_top_loadings"].items()) + ". [Interpret physically.]",
- "Q25": f"C = V Lambda V^T with V: {V.shape}, Lambda: {Lambda.shape}; V is orthogonal (V^-1 = V^T).",
- "Q26": f"||C - V Lambda V^T||_F = {recon_F:.2e}; ||V^T V - I||_F = {orth_err_F:.2e}.",
- "Q27": f"k = {k} components keep {100*cum_var[k-1]:.2f}% of training variance (95% threshold; k = {k90} at 90%, {k99} at 99%).",
- "Q28": f"Dropping {p-k} directions removes {100*(1-cum_var[k-1]):.2f}% of the variance; relative reconstruction error {rel_loss_train:.3f} (train) / {rel_loss_test:.3f} (test). The map is not invertible. [Check whether discarded PCs correlate with y: see pc_vs_target_train.csv.]",
- "Q29": "beta_hat = (X_b^T X_b)^-1 X_b^T y, the least-squares projection of y onto col(X_b); the core operation is solving a linear system (computed here with an SVD-based least-squares solver for stability).",
- "Q30": f"Test set: Full OLS RMSE = {fmt(res['Full standardised OLS']['Test RMSE (kWh/m^2)'])}, R2 = {fmt(res['Full standardised OLS']['Test R2'])}; PCA OLS (k={k}) RMSE = {fmt(res['PCA-reduced OLS']['Test RMSE (kWh/m^2)'])}, R2 = {fmt(res['PCA-reduced OLS']['Test R2'])}; mean baseline RMSE = {fmt(res['Mean baseline']['Test RMSE (kWh/m^2)'])}.",
- "Q31": f"{bestm} had the lower test RMSE; the paired-bootstrap 95% CI of RMSE(full) - RMSE(PCA) is [{R['boot_ci_diff'][0]:.3f}, {R['boot_ci_diff'][1]:.3f}] " + ("(excludes 0)." if differ_significantly else "(includes 0: the difference is not clearly distinguishable). ") + f"Connect to: rank {rank_X}/{p}, cond(G) = {cond_G:.2e}, k = {k}/{p}.",
- "Q32": f"Trace (first test sample): x (1x{p}) -> x - mu -> (x - mu)M -> [optional] zV_k (1x{k}) -> prepend 1 -> times beta -> y_hat = {yhat_full:.3f} (full) / {yhat_pca:.3f} (PCA); actual {y_test[0]:.3f}.",
-}
-(OUT / "draft_answers.md").write_text("# Draft answers (edit before submitting)\n\n" + "\n\n".join(f"**{q}.** {t}" for q, t in D.items()))
-for q, t in D.items():
-    print(f"{q}: {t}\n")
 
 # %%
 # Save the trained model for use_model.py (predict a brand-new building: a live version of the Q32 trace)

@@ -15,7 +15,9 @@ Run the notebooks in this order, in the same folder (variables are passed with `
 A → B → C → D → E → F → G → H. Figures are saved to `figures/`.
 
 ## Other files
-- `index.html` — the project web page (the link above): the predictor app plus the Part A–H report.
+- `index.html` — the project web page (the link above), split into five tabs: Overview & Fit (draw-a-line fit, R², results),
+  Interactive Lab (the predictor), PCA & Variance, When It Breaks (noise, outliers, extrapolation, non-linearity,
+  collinearity, refitted in the browser) and Notebook & Math (Parts A–H). Each view has its own link (`#tab-lab`, `#tab-stress/nonlin`, …).
   Rebuild it with `python build_site.py` after re-running the notebooks or the script.
   The page has a light and a dark mode (it follows the visitor's system setting; the button in the menu bar
   switches). Dark mode uses dark copies of the charts in `figures/dark/`: re-draw them with

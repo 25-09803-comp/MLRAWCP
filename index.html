@@ -6,10 +6,10 @@
 <meta name="description" content="Predicting a building's heating load from 8 design parameters with OLS and PCA, step by step in NumPy.">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{color-scheme:light;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--neutral:#c4c4c4;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--panel:#f7f7f7;--tint:#e3eefb;--tint-line:#b7d3f5;--div-neg:#1757ac;--div-pos:#9d2b2c;--error:#b3261e;--warn-bg:#fff7e6;--warn-line:#e0b25c;--tk-key:#191919;--tk-str:#0b7a62;--tk-com:#7a7a7a;--tk-num:#b84d12;--tk-fn:#1757ac;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+:root{color-scheme:light;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--neutral:#c4c4c4;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--panel:#f7f7f7;--tint:#e3eefb;--tint-line:#b7d3f5;--div-neg:#1757ac;--div-pos:#9d2b2c;--error:#b3261e;--warn-bg:#fff7e6;--warn-line:#e0b25c;--tk-key:#191919;--tk-str:#0b7a62;--tk-com:#7a7a7a;--tk-num:#b84d12;--tk-fn:#1757ac;--paper:#fafaf7;--eq-bg:#f4f8fd;--dot:#dcdcd8;--art-op:.55;--photo-op:.34;--shadow-1:0 1px 2px rgba(25,25,25,.06),0 1px 1px rgba(25,25,25,.03);--shadow-2:0 1px 2px rgba(25,25,25,.05),0 6px 18px -8px rgba(25,25,25,.14);--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
  --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--neutral:#5a5a5a;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--panel:#202020;--tint:#1d2c3e;--tint-line:#2f5f96;--div-neg:#84b9f3;--div-pos:#f19595;--error:#ff8a80;--warn-bg:#2e2412;--warn-line:#8a6a26;--tk-key:#efefef;--tk-str:#5fd3b4;--tk-com:#8c8c8c;--tk-num:#f0a070;--tk-fn:#84b9f3}}
-:root[data-theme="dark"]{color-scheme:dark;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--neutral:#5a5a5a;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--panel:#202020;--tint:#1d2c3e;--tint-line:#2f5f96;--div-neg:#84b9f3;--div-pos:#f19595;--error:#ff8a80;--warn-bg:#2e2412;--warn-line:#8a6a26;--tk-key:#efefef;--tk-str:#5fd3b4;--tk-com:#8c8c8c;--tk-num:#f0a070;--tk-fn:#84b9f3}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--neutral:#5a5a5a;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--panel:#202020;--tint:#1d2c3e;--tint-line:#2f5f96;--div-neg:#84b9f3;--div-pos:#f19595;--error:#ff8a80;--warn-bg:#2e2412;--warn-line:#8a6a26;--tk-key:#efefef;--tk-str:#5fd3b4;--tk-com:#8c8c8c;--tk-num:#f0a070;--tk-fn:#84b9f3;--paper:#1e1e1d;--eq-bg:#1a222d;--dot:#2c2c2c;--art-op:.42;--photo-op:.3;--shadow-1:0 1px 2px rgba(0,0,0,.45);--shadow-2:0 1px 2px rgba(0,0,0,.4),0 8px 20px -10px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{color-scheme:dark;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--neutral:#5a5a5a;--blue:#338ced;--orange:#e76624;--aqua:#00a888;--panel:#202020;--tint:#1d2c3e;--tint-line:#2f5f96;--div-neg:#84b9f3;--div-pos:#f19595;--error:#ff8a80;--warn-bg:#2e2412;--warn-line:#8a6a26;--tk-key:#efefef;--tk-str:#5fd3b4;--tk-com:#8c8c8c;--tk-num:#f0a070;--tk-fn:#84b9f3;--paper:#1e1e1d;--eq-bg:#1a222d;--dot:#2c2c2c;--art-op:.42;--photo-op:.3;--shadow-1:0 1px 2px rgba(0,0,0,.45);--shadow-2:0 1px 2px rgba(0,0,0,.4),0 8px 20px -10px rgba(0,0,0,.7)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%}
 a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
@@ -190,7 +190,101 @@ footer{border-top:1px solid var(--grid);margin-top:48px;padding:22px 0 44px;colo
 @media (max-width:860px){.split,.ledger,.figs{grid-template-columns:1fr}dl.facts{grid-template-columns:1fr 1fr;gap:8px 18px}
  dl.facts div:first-child{grid-column:1/-1}h1{font-size:22px}}
 @media (max-width:520px){.fields{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.card+.card{border-left:0;padding-left:0;border-top:1px solid var(--grid)}}
-@media print{:root,:root[data-theme]{color-scheme:light;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--neutral:#c4c4c4;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--panel:#f7f7f7;--tint:#e3eefb;--tint-line:#b7d3f5;--div-neg:#1757ac;--div-pos:#9d2b2c;--error:#b3261e;--warn-bg:#fff7e6;--warn-line:#e0b25c;--tk-key:#191919;--tk-str:#0b7a62;--tk-com:#7a7a7a;--tk-num:#b84d12;--tk-fn:#1757ac}
+/* ===== visual layer: warmth, framing and tactile controls (styling only) ===== */
+:root{--serif:Charter,"Bitstream Charter","Sitka Text","Iowan Old Style","Palatino Linotype",Georgia,serif;--r:8px;--art-hero:url("assets/bg/hero.jpg");--art-overview:url("assets/bg/overview.svg");--art-lab:url("assets/bg/lab.svg");--art-pca:url("assets/bg/pca.svg");--art-stress:url("assets/bg/stress.svg");--art-notebook:url("assets/bg/notebook.svg")}
+body{line-height:1.65}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle,var(--dot) 1px,transparent 1.3px) 0 0/22px 22px;
+ -webkit-mask-image:linear-gradient(90deg,#000,#000 calc(50% - 600px),transparent calc(50% - 530px),transparent calc(50% + 530px),#000 calc(50% + 600px));
+ mask-image:linear-gradient(90deg,#000,#000 calc(50% - 600px),transparent calc(50% - 530px),transparent calc(50% + 530px),#000 calc(50% + 600px))}
+h1,h2,.step-h h3,.block-h h3{font-family:var(--serif);font-weight:600;letter-spacing:0}
+h1{font-size:30px;line-height:1.18}h2{font-size:25px}.step-h h3,.block-h h3{font-size:21px}
+h4{font-size:14.5px;letter-spacing:.01em}
+/* masthead art */
+header.mast{position:relative;isolation:isolate;overflow:hidden;padding:30px 0 22px;
+ background:linear-gradient(180deg,var(--paper),var(--surface) 85%)}
+header.mast::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:max(0px,calc(50% - 640px));width:min(62%,720px);
+ background:var(--art-hero) right center/contain no-repeat;opacity:calc(var(--art-op) * .62);pointer-events:none;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 60%),linear-gradient(180deg,#000 30%,transparent 92%);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent,#000 60%),linear-gradient(180deg,#000 30%,transparent 92%);mask-composite:intersect}
+/* a photograph in the hero slot: full-width, desaturated, faded away from the text */
+header.mast.photo::before{right:0;width:100%;background-size:cover;background-position:center 58%;
+ opacity:var(--photo-op);filter:saturate(.55) contrast(.9);
+ -webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 78%),linear-gradient(180deg,#000 20%,transparent 100%);
+ mask-image:linear-gradient(90deg,transparent 18%,#000 78%),linear-gradient(180deg,#000 20%,transparent 100%)}
+:root[data-theme=dark] header.mast.photo::before{filter:saturate(.45) brightness(.75)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) header.mast.photo::before{filter:saturate(.45) brightness(.75)}}
+.kicker{letter-spacing:.04em;text-transform:uppercase;font-size:11.5px;font-weight:600}
+nav.tabbar{box-shadow:0 10px 18px -16px rgba(0,0,0,.35)}
+/* panel heads: framed band with the tab's own diagram on the right */
+.panel-head{position:relative;isolation:isolate;overflow:hidden;margin:0 0 24px;padding:22px 26px 20px;
+ border:1px solid var(--grid);border-radius:var(--r);background:var(--paper)}
+.panel-head::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:0;width:50%;
+ background:var(--art) right 10px center/auto 92% no-repeat;opacity:var(--art-op);pointer-events:none;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.panel-head .lead{margin:0;max-width:58ch}
+.tabpanel[data-tab=overview]{--art:var(--art-overview)}.tabpanel[data-tab=lab]{--art:var(--art-lab)}
+.tabpanel[data-tab=pca]{--art:var(--art-pca)}.tabpanel[data-tab=stress]{--art:var(--art-stress)}
+.tabpanel[data-tab=notebook]{--art:var(--art-notebook)}
+/* breathing room */
+.step{padding-top:30px}.step-h{margin-bottom:16px}section.block{margin-top:46px;padding-top:24px}
+figure{margin:22px 0}.figs{gap:28px}
+/* colour-coded concept tags */
+.tag{border-radius:999px;padding:0 9px;font-size:11.5px;background:var(--surface)}
+.tag.t-live{color:var(--aqua);border-color:color-mix(in srgb,var(--aqua) 45%,transparent);background:color-mix(in srgb,var(--aqua) 8%,var(--surface))}
+.tag.t-a{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,transparent);background:color-mix(in srgb,var(--blue) 7%,var(--surface))}
+.tag.t-b{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 45%,transparent);background:color-mix(in srgb,var(--orange) 8%,var(--surface))}
+.tag.t-assume{color:var(--ink);border-color:var(--warn-line);background:var(--warn-bg)}
+.tag.t-math{font:italic 13px/1.5 var(--serif);color:var(--ink)}
+/* callouts: task, note, live verdicts, equations */
+.task{border-left:3px solid var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--surface));border-radius:0 var(--r) var(--r) 0;padding:12px 18px}
+div.note{border-left:3px solid var(--axis);background:var(--paper);border-radius:0 var(--r) var(--r) 0;padding:10px 18px}
+.verdict{border-left:3px solid var(--aqua);background:color-mix(in srgb,var(--aqua) 7%,var(--surface));padding:9px 16px;border-radius:0 var(--r) var(--r) 0}
+.verdict:empty{display:none}
+.verdict strong,.actual strong{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--blue) 22%,transparent) 58%)}
+pre.eq{border:1px solid color-mix(in srgb,var(--blue) 22%,var(--grid));border-left:3px solid var(--blue);background:var(--eq-bg);
+ border-radius:0 var(--r) var(--r) 0;padding:12px 18px;margin:16px 0}
+.warnbox{border-radius:var(--r)}
+/* code and output: tabbed blocks */
+.cell{margin:24px 0 34px}
+.label{display:inline-block;margin:14px 0 0;padding:3px 10px 2px;border:1px solid var(--grid);border-bottom:0;
+ border-radius:6px 6px 0 0;background:var(--panel);font-size:10.5px;letter-spacing:.08em}
+pre.code{border-radius:0 var(--r) var(--r) var(--r);padding:13px 16px}
+details.code-fold pre.code{border-radius:var(--r)}
+.output{border:1px solid var(--grid);border-left:3px solid var(--aqua);border-radius:0 var(--r) var(--r) var(--r);padding:8px 16px;background:var(--surface)}
+.output.charts{border:0;padding:0;background:none}
+details.code-fold summary{display:inline-block;padding:3px 12px;border:1px solid var(--grid);border-radius:999px;background:var(--surface);
+ font-size:13px;box-shadow:var(--shadow-1)}
+/* framed explorers and readouts */
+.plot{border:1px solid var(--grid);border-radius:var(--r);background:var(--surface);padding:14px 14px 8px;margin:14px 0;box-shadow:var(--shadow-2)}
+dl.readout{border:1px solid var(--grid);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow-1);overflow:hidden;margin:14px 0 10px}
+dl.readout div{padding:10px 14px;border-left:1px solid var(--grid);border-top:1px solid var(--grid);margin:-1px 0 0 -1px}
+.cards{border:1px solid var(--grid);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow-2);overflow:hidden}
+.card{padding:14px 18px}.card+.card{padding-left:18px}
+/* tactile controls */
+button{border-radius:6px;box-shadow:var(--shadow-1);transition:background-color .12s,border-color .12s,box-shadow .12s}
+button:active{transform:translateY(1px);box-shadow:none}
+button.primary{box-shadow:inset 0 -1px 0 rgba(0,0,0,.18),var(--shadow-1)}
+button.link,.step-btn{box-shadow:none}button.link:active,.step-btn:active{transform:none}
+.seg{border-radius:6px;box-shadow:var(--shadow-1)}.seg button{box-shadow:none}
+.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}
+.gal button[aria-selected=true],.seg button[aria-pressed=true]{box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+select,.field input{border-radius:6px;box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:22px;background:transparent;--thumb:var(--blue)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--grid)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;
+ background:var(--surface);border:2px solid var(--thumb);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--grid)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--thumb)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--surface);border:2px solid var(--thumb);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]:active::-webkit-slider-thumb{background:var(--thumb)}
+.krow input[type=range]{--thumb:var(--orange)}
+footer{background:var(--paper)}
+@media (max-width:640px){.panel-head::before{width:80%;opacity:calc(var(--art-op) * .45)}header.mast::before{width:100%;opacity:calc(var(--art-op) * .45)}
+ .panel-head{padding:18px 16px}}
+@media print{:root,:root[data-theme]{color-scheme:light;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--neutral:#c4c4c4;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--panel:#f7f7f7;--tint:#e3eefb;--tint-line:#b7d3f5;--div-neg:#1757ac;--div-pos:#9d2b2c;--error:#b3261e;--warn-bg:#fff7e6;--warn-line:#e0b25c;--tk-key:#191919;--tk-str:#0b7a62;--tk-com:#7a7a7a;--tk-num:#b84d12;--tk-fn:#1757ac;--paper:#fafaf7;--eq-bg:#f4f8fd;--dot:#dcdcd8;--art-op:.55;--photo-op:.34;--shadow-1:0 1px 2px rgba(25,25,25,.06),0 1px 1px rgba(25,25,25,.03);--shadow-2:0 1px 2px rgba(25,25,25,.05),0 6px 18px -8px rgba(25,25,25,.14)}
+ body::before,header.mast::before,.panel-head::before{display:none!important}
+ *{box-shadow:none!important}.panel-head,header.mast,footer{background:none}
  nav.tabbar,.no-print,.controls,.presets,.row,.seg,.gal,.krow input,details.code-fold summary,.theme-btn{display:none!important}
  .tabpanel[hidden],.step[hidden],.tabpanel,.step{display:block!important}
  .tabpanel{break-before:page;padding-top:0}.tabpanel:first-of-type{break-before:auto}
@@ -199,7 +293,7 @@ footer{border-top:1px solid var(--grid);margin-top:48px;padding:22px 0 44px;colo
 </style>
 <noscript><style>.tabpanel[hidden],.step[hidden]{display:block!important}nav.tabbar,ol.steps{display:none}</style></noscript></head>
 <body>
-<header class="mast"><div class="wrap">
+<header class="mast photo"><div class="wrap">
 <div class="mast-top"><div><p class="kicker">Final project · The Linear Algebra Behind AI</p>
 <h1>Predicting Building Heating Load from Design Parameters</h1></div>
 <button type="button" class="theme-btn" id="theme" aria-pressed="false">Dark mode</button></div>
@@ -212,7 +306,7 @@ footer{border-top:1px solid var(--grid);margin-top:48px;padding:22px 0 44px;colo
 </dl>
 </div></header>
 <nav class="tabbar" aria-label="Sections"><div class="wrap" role="tablist"><a role="tab" id="t-overview" href="#tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true" tabindex="0">Overview &amp; Fit</a><a role="tab" id="t-lab" href="#tab-lab" data-tab="lab" aria-controls="panel-lab" aria-selected="false" tabindex="-1">Interactive Lab</a><a role="tab" id="t-pca" href="#tab-pca" data-tab="pca" aria-controls="panel-pca" aria-selected="false" tabindex="-1">PCA &amp; Variance</a><a role="tab" id="t-stress" href="#tab-stress" data-tab="stress" aria-controls="panel-stress" aria-selected="false" tabindex="-1">When It Breaks</a><a role="tab" id="t-notebook" href="#tab-notebook" data-tab="notebook" aria-controls="panel-notebook" aria-selected="false" tabindex="-1">Notebook &amp; Math</a></div></nav>
-<main id="main"><section class="tabpanel" role="tabpanel" id="panel-overview" aria-labelledby="t-overview" data-tab="overview"><div class="wrap"><div class="panel-head"><h2>From one line to eight features</h2><p class="lead">Start with intuition: fit a single straight line by hand, see what least squares and R² measure, then combine all eight design parameters.</p></div><div class="stepper" data-group="overview"><ol class="steps no-print" role="tablist" aria-label="Overview steps"><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-overview-question" data-step="question" aria-controls="p-overview-question" aria-selected="true" tabindex="0"><span class="n">01</span>The question</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-overview-draw" data-step="draw" aria-controls="p-overview-draw" aria-selected="false" tabindex="-1"><span class="n">02</span>Draw a line</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-overview-r2" data-step="r2" aria-controls="p-overview-r2" aria-selected="false" tabindex="-1"><span class="n">03</span>Least squares &amp; R²</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-overview-clues" data-step="clues" aria-controls="p-overview-clues" aria-selected="false" tabindex="-1"><span class="n">04</span>Eight clues</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-overview-results" data-step="results" aria-controls="p-overview-results" aria-selected="false" tabindex="-1"><span class="n">05</span>Results</button></li></ol><section class="step" role="tabpanel" id="p-overview-question" aria-labelledby="s-overview-question" data-step="question"><div class="step-h"><span class="step-n">01 / 05</span><h3>The question</h3><span class="tags"><span class="tag">Problem</span><span class="tag">n = 768</span><span class="tag">Regression</span></span></div>
+<main id="main"><section class="tabpanel" role="tabpanel" id="panel-overview" aria-labelledby="t-overview" data-tab="overview"><div class="wrap"><div class="panel-head"><h2>From one line to eight features</h2><p class="lead">Start with intuition: fit a single straight line by hand, see what least squares and R² measure, then combine all eight design parameters.</p></div><div class="stepper" data-group="overview"><ol class="steps no-print" role="tablist" aria-label="Overview steps"><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-overview-question" data-step="question" aria-controls="p-overview-question" aria-selected="true" tabindex="0"><span class="n">01</span>The question</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-overview-draw" data-step="draw" aria-controls="p-overview-draw" aria-selected="false" tabindex="-1"><span class="n">02</span>Draw a line</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-overview-r2" data-step="r2" aria-controls="p-overview-r2" aria-selected="false" tabindex="-1"><span class="n">03</span>Least squares &amp; R²</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-overview-clues" data-step="clues" aria-controls="p-overview-clues" aria-selected="false" tabindex="-1"><span class="n">04</span>Eight clues</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-overview-results" data-step="results" aria-controls="p-overview-results" aria-selected="false" tabindex="-1"><span class="n">05</span>Results</button></li></ol><section class="step" role="tabpanel" id="p-overview-question" aria-labelledby="s-overview-question" data-step="question"><div class="step-h"><span class="step-n">01 / 05</span><h3>The question</h3><span class="tags"><span class="tag">Problem</span><span class="tag t-math">n = 768</span><span class="tag">Regression</span></span></div>
 <p>Each row of the data is one simulated residential building. Eight design parameters describe its shape and glazing, and the
 target is its <strong>heating load</strong>: the energy per square metre of floor needed to keep it warm. The target is a continuous
 quantity, so this is a regression problem, and every model on this page is a linear combination of the inputs fitted by least squares.</p>
@@ -225,7 +319,7 @@ quantity, so this is a regression problem, and every model on this page is a lin
 <h4>The eight design parameters</h4>
 <div class="table-wrap"><table class="num"><thead><tr><th class="txt">Feature</th><th class="txt">Code</th><th class="txt">Meaning / unit</th><th class="">Distinct values</th></tr></thead><tbody><tr><td class="txt">Relative Compactness</td><td class="txt">X1</td><td class="txt">Compactness of the shape relative to the most compact one (dimensionless)</td><td class="">12</td></tr><tr><td class="txt">Surface Area</td><td class="txt">X2</td><td class="txt">Total exterior surface area (m²)</td><td class="">12</td></tr><tr><td class="txt">Wall Area</td><td class="txt">X3</td><td class="txt">Wall area (m²)</td><td class="">7</td></tr><tr><td class="txt">Roof Area</td><td class="txt">X4</td><td class="txt">Roof area (m²)</td><td class="">4</td></tr><tr><td class="txt">Overall Height</td><td class="txt">X5</td><td class="txt">Overall building height (m; 2 distinct values)</td><td class="">2</td></tr><tr><td class="txt">Orientation</td><td class="txt">X6</td><td class="txt">Orientation, integer code 2-5 (categorical code treated as numeric)</td><td class="">4</td></tr><tr><td class="txt">Glazing Area</td><td class="txt">X7</td><td class="txt">Glazing area as a fraction of floor area (0, 0.10, 0.25, 0.40)</td><td class="">4</td></tr><tr><td class="txt">Glazing Area Distribution</td><td class="txt">X8</td><td class="txt">Glazing-area distribution, integer code 0-5 (categorical code treated as numeric)</td><td class="">6</td></tr></tbody></table></div>
 <figure><img src="figures/A_target_histogram.png" data-dark="figures/dark/A_target_histogram.png" alt="Histogram of heating load" loading="lazy"><figcaption>Distribution of the target over all 768 buildings. The two humps are the two building heights (3.5 m and 7 m), the first sign that a few features carry most of the signal.</figcaption></figure>
-<div class="step-foot no-print"><span></span><button type="button" class="link" data-goto="overview/draw">Draw a line →</button></div></section><section class="step" role="tabpanel" id="p-overview-draw" aria-labelledby="s-overview-draw" data-step="draw" hidden><div class="step-h"><span class="step-n">02 / 05</span><h3>Draw a line</h3><span class="tags"><span class="tag">Interactive</span><span class="tag">Training rows</span><span class="tag">One feature</span></span></div>
+<div class="step-foot no-print"><span></span><button type="button" class="link" data-goto="overview/draw">Draw a line →</button></div></section><section class="step" role="tabpanel" id="p-overview-draw" aria-labelledby="s-overview-draw" data-step="draw" hidden><div class="step-h"><span class="step-n">02 / 05</span><h3>Draw a line</h3><span class="tags"><span class="tag t-live">Interactive</span><span class="tag">Training rows</span><span class="tag">One feature</span></span></div>
 <p class="lead">Choose one feature and drag anywhere on the chart to move the nearer end of the line until it runs through the cloud of
 614 training buildings. The readout scores the line as it moves: every vertical stick is one residual, and least squares
 looks for the line whose squared sticks add up to the least.</p>
@@ -242,7 +336,7 @@ looks for the line whose squared sticks add up to the least.</p>
 <span class="muted small">kWh/m² (keyboard alternative to dragging)</span></div>
 <dl class="readout" id="dl-read" aria-live="polite"></dl>
 <p class="verdict" id="dl-verdict"></p>
-<div class="step-foot no-print"><button type="button" class="link" data-goto="overview/question">← The question</button><button type="button" class="link" data-goto="overview/r2">Least squares &amp; R² →</button></div></section><section class="step" role="tabpanel" id="p-overview-r2" aria-labelledby="s-overview-r2" data-step="r2" hidden><div class="step-h"><span class="step-n">03 / 05</span><h3>Least squares &amp; R²</h3><span class="tags"><span class="tag">SS_res</span><span class="tag">R²</span><span class="tag">Normal equations</span></span></div>
+<div class="step-foot no-print"><button type="button" class="link" data-goto="overview/question">← The question</button><button type="button" class="link" data-goto="overview/r2">Least squares &amp; R² →</button></div></section><section class="step" role="tabpanel" id="p-overview-r2" aria-labelledby="s-overview-r2" data-step="r2" hidden><div class="step-h"><span class="step-n">03 / 05</span><h3>Least squares &amp; R²</h3><span class="tags"><span class="tag t-math">SS_res</span><span class="tag t-math">R²</span><span class="tag t-math">Normal equations</span></span></div>
 <p>The flat line at the average heating load is the baseline every model must beat. Its squared error is the total sum of squares
 SS<sub>tot</sub>. Any other line leaves a residual sum of squares SS<sub>res</sub>, and R² is the share of SS<sub>tot</sub> the line removes:
 R² = 1 − SS<sub>res</sub>/SS<sub>tot</sub>. The bar below uses the line from the previous step; the dark segment is your SS<sub>res</sub>
@@ -255,7 +349,7 @@ and the blue tick is the smallest SS<sub>res</sub> a straight line can reach.</p
 <pre class="eq" id="ne-eq"></pre>
 <p class="muted small">With all eight features X has nine columns. There XᵀX is singular (surface area = wall area + 2 × roof area),
 so Part H solves the problem with an SVD-based least-squares routine instead of an explicit inverse. <a href="#tab-stress/collinear">When It Breaks · Collinearity</a> shows why.</p>
-<div class="step-foot no-print"><button type="button" class="link" data-goto="overview/draw">← Draw a line</button><button type="button" class="link" data-goto="overview/clues">Eight clues →</button></div></section><section class="step" role="tabpanel" id="p-overview-clues" aria-labelledby="s-overview-clues" data-step="clues" hidden><div class="step-h"><span class="step-n">04 / 05</span><h3>Eight clues</h3><span class="tags"><span class="tag">Model A</span><span class="tag">Model B</span><span class="tag">Test set</span></span></div>
+<div class="step-foot no-print"><button type="button" class="link" data-goto="overview/draw">← Draw a line</button><button type="button" class="link" data-goto="overview/clues">Eight clues →</button></div></section><section class="step" role="tabpanel" id="p-overview-clues" aria-labelledby="s-overview-clues" data-step="clues" hidden><div class="step-h"><span class="step-n">04 / 05</span><h3>Eight clues</h3><span class="tags"><span class="tag t-a">Model A</span><span class="tag t-b">Model B</span><span class="tag">Test set</span></span></div>
 <p>One feature can only explain so much. The best single clue, overall height, reaches a test R² of 0.809
 on its own; orientation and glazing distribution explain almost nothing alone. Fitting all eight at once (Model A) lifts test R² to
 0.927, and the five-component PCA model (Model B) sits in between at 0.899. Each row below is a least-squares fit on the
@@ -298,7 +392,7 @@ outliers and extrapolation in <a href="#tab-stress">When It Breaks</a>.</p>
   <div class="warnbox" id="warn" role="status"></div>
  </div>
 </div>
-<section class="block"><div class="block-h"><h3>Where each prediction comes from</h3><span class="tags"><span class="tag">Ledger</span><span class="tag">β·z</span><span class="tag">β·s</span></span></div>
+<section class="block"><div class="block-h"><h3>Where each prediction comes from</h3><span class="tags"><span class="tag">Ledger</span><span class="tag t-math">β·z</span><span class="tag t-math">β·s</span></span></div>
 <p class="muted small">Each prediction is a plain sum of terms. Model A weights the 8 standardised features z; Model B weights the 5
 principal-component scores s = z V<sub>k</sub>. The bars share one scale in both tables: right of the hairline raises the predicted
 heating load, left lowers it.</p>
@@ -306,7 +400,7 @@ heating load, left lowers it.</p>
  <div><div class="ledger-h"><span class="swatch sw-a"></span>Model A<span class="f">ŷ = β₀ + Σ βⱼ zⱼ</span></div><div id="ledger-a"></div></div>
  <div><div class="ledger-h"><span class="swatch sw-b"></span>Model B<span class="f">ŷ = β₀ + Σ βⱼ sⱼ</span></div><div id="ledger-b"></div></div>
 </div></section>
-<section class="block"><div class="block-h"><h3>The matrix steps</h3><span class="tags"><span class="tag">x → z → s → ŷ</span></span></div>
+<section class="block"><div class="block-h"><h3>The matrix steps</h3><span class="tags"><span class="tag t-math">x → z → s → ŷ</span></span></div>
 <pre class="eq" id="lab-steps"></pre></section>
 <section class="block"><div class="block-h"><h3>Every test building, and how far off it is</h3><span class="tags"><span class="tag">Residuals</span><span class="tag">154 test buildings</span></span></div>
 <p class="muted small">Each dot is one held-out building, placed at its prediction; the stem is its residual, actual − predicted.
@@ -317,7 +411,7 @@ Click a dot to load that building into the lab above. With the chart focused, �
 <button type="button" data-m="b" aria-pressed="false"><span class="swatch sw-b"></span>Model B</button></div>
 <div class="plot" id="resid" tabindex="0"></div>
 <div class="table-wrap"><table class="num auto" id="resid-stats"></table></div></section>
-</div></section><section class="tabpanel" role="tabpanel" id="panel-pca" aria-labelledby="t-pca" data-tab="pca" hidden><div class="wrap"><div class="panel-head"><h2>The eigenbasis behind Model B</h2><p class="lead">Model B swaps the eight correlated features for a few uncorrelated directions found by eigendecomposition.</p></div><div class="stepper" data-group="pca"><ol class="steps no-print" role="tablist" aria-label="PCA steps"><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-pca-eigen" data-step="eigen" aria-controls="p-pca-eigen" aria-selected="true" tabindex="0"><span class="n">01</span>Eigenbasis</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-pca-k" data-step="k" aria-controls="p-pca-k" aria-selected="false" tabindex="-1"><span class="n">02</span>How many components?</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-pca-projection" data-step="projection" aria-controls="p-pca-projection" aria-selected="false" tabindex="-1"><span class="n">03</span>Projected data</button></li></ol><section class="step" role="tabpanel" id="p-pca-eigen" aria-labelledby="s-pca-eigen" data-step="eigen"><div class="step-h"><span class="step-n">01 / 03</span><h3>Eigenbasis</h3><span class="tags"><span class="tag">C = VΛVᵀ</span><span class="tag">Part F</span></span></div>
+</div></section><section class="tabpanel" role="tabpanel" id="panel-pca" aria-labelledby="t-pca" data-tab="pca" hidden><div class="wrap"><div class="panel-head"><h2>The eigenbasis behind Model B</h2><p class="lead">Model B swaps the eight correlated features for a few uncorrelated directions found by eigendecomposition.</p></div><div class="stepper" data-group="pca"><ol class="steps no-print" role="tablist" aria-label="PCA steps"><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-pca-eigen" data-step="eigen" aria-controls="p-pca-eigen" aria-selected="true" tabindex="0"><span class="n">01</span>Eigenbasis</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-pca-k" data-step="k" aria-controls="p-pca-k" aria-selected="false" tabindex="-1"><span class="n">02</span>How many components?</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-pca-projection" data-step="projection" aria-controls="p-pca-projection" aria-selected="false" tabindex="-1"><span class="n">03</span>Projected data</button></li></ol><section class="step" role="tabpanel" id="p-pca-eigen" aria-labelledby="s-pca-eigen" data-step="eigen"><div class="step-h"><span class="step-n">01 / 03</span><h3>Eigenbasis</h3><span class="tags"><span class="tag t-math">C = VΛVᵀ</span><span class="tag">Part F</span></span></div>
 <p>Part F decomposes the covariance matrix C of the standardised training features. C is symmetric, so its eigenvectors are orthogonal
 and C = VΛVᵀ. Each column v<sub>j</sub> of V is a direction in feature space, and its eigenvalue λ<sub>j</sub> is the variance of the
 training data along it. Columns kept by Model B are tinted (red positive, blue negative); dropped columns are greyed. The last row is the
@@ -326,7 +420,7 @@ building currently loaded in the <a href="#tab-lab">Interactive Lab</a>, express
 <div class="figs"><figure><img src="figures/F_PC1_loadings.png" data-dark="figures/dark/F_PC1_loadings.png" alt="PC1 loadings" loading="lazy"><figcaption>Part F: loadings of PC1. Compactness, height and the envelope areas move together; orientation and glazing barely enter.</figcaption></figure>
 <div><h4 style="margin-top:12px">Eigenvalues</h4><div class="table-wrap"><table class="num"><thead><tr><th class="txt">Component</th><th class="">λ</th><th class="">Share</th><th class="">Cumulative</th></tr></thead><tbody><tr><td class="txt">PC1</td><td class="">3.7127</td><td class="">46.41 %</td><td class="">46.41 %</td></tr><tr><td class="txt">PC2</td><td class="">1.2342</td><td class="">15.43 %</td><td class="">61.84 %</td></tr><tr><td class="txt">PC3</td><td class="">1.2170</td><td class="">15.21 %</td><td class="">77.05 %</td></tr><tr><td class="txt">PC4</td><td class="">0.9994</td><td class="">12.49 %</td><td class="">89.54 %</td></tr><tr><td class="txt">PC5</td><td class="">0.7800</td><td class="">9.75 %</td><td class="">99.29 %</td></tr><tr><td class="txt">PC6</td><td class="">0.0524</td><td class="">0.65 %</td><td class="">99.95 %</td></tr><tr><td class="txt">PC7</td><td class="">0.0043</td><td class="">0.05 %</td><td class="">100.00 %</td></tr><tr><td class="txt">PC8</td><td class="">≈ 0</td><td class="">0.00 %</td><td class="">100.00 %</td></tr></tbody></table></div>
 <p class="muted small">λ₈ ≈ 0 is the exact dependence surface = wall + 2 × roof: the data have no spread at all in that direction.</p></div></div>
-<div class="step-foot no-print"><span></span><button type="button" class="link" data-goto="pca/k">How many components? →</button></div></section><section class="step" role="tabpanel" id="p-pca-k" aria-labelledby="s-pca-k" data-step="k" hidden><div class="step-h"><span class="step-n">02 / 03</span><h3>How many components?</h3><span class="tags"><span class="tag">Interactive</span><span class="tag">95 % rule</span><span class="tag">Part G</span></span></div>
+<div class="step-foot no-print"><span></span><button type="button" class="link" data-goto="pca/k">How many components? →</button></div></section><section class="step" role="tabpanel" id="p-pca-k" aria-labelledby="s-pca-k" data-step="k" hidden><div class="step-h"><span class="step-n">02 / 03</span><h3>How many components?</h3><span class="tags"><span class="tag t-live">Interactive</span><span class="tag t-math">95 % rule</span><span class="tag">Part G</span></span></div>
 <p class="lead">Model B keeps the first k eigenvectors and drops the rest. Move k, click a bar or click a row to see how much variance each
 eigenvector carries and what keeping more or fewer of them does to the fit and to the building in the lab.</p>
 <div class="krow"><label for="k-range">k</label>
@@ -339,13 +433,13 @@ eigenvector carries and what keeping more or fewer of them does to the fit and t
 <th>Train RMSE</th><th>Test RMSE</th><th>β of PC<sub>k</sub></th><th>This building ŷ</th><th class="txt">Note</th></tr></thead>
 <tbody id="k-rows"></tbody></table></div>
 <p class="muted small">The principal-component scores are uncorrelated on the training set, so adding a component never changes the coefficients already fitted: the β column only grows. Variance is not the same as relevance: PC6 carries only 0.65 % of the variance, yet adding it lowers test RMSE from 3.28 to 2.83. Test RMSE is shown for illustration only. k = 5 was fixed by the 95 % rule on the training data before the test set was used.</p>
-<div class="step-foot no-print"><button type="button" class="link" data-goto="pca/eigen">← Eigenbasis</button><button type="button" class="link" data-goto="pca/projection">Projected data →</button></div></section><section class="step" role="tabpanel" id="p-pca-projection" aria-labelledby="s-pca-projection" data-step="projection" hidden><div class="step-h"><span class="step-n">03 / 03</span><h3>Projected data</h3><span class="tags"><span class="tag">s = zV</span><span class="tag">Part G–H</span></span></div>
+<div class="step-foot no-print"><button type="button" class="link" data-goto="pca/eigen">← Eigenbasis</button><button type="button" class="link" data-goto="pca/projection">Projected data →</button></div></section><section class="step" role="tabpanel" id="p-pca-projection" aria-labelledby="s-pca-projection" data-step="projection" hidden><div class="step-h"><span class="step-n">03 / 03</span><h3>Projected data</h3><span class="tags"><span class="tag t-math">s = zV</span><span class="tag">Part G–H</span></span></div>
 <p>Projecting the standardised data onto the eigenbasis gives the scores s = zV. In the first two coordinates the buildings separate into
 clear groups, coloured by heating load, which is why a handful of components carries most of the predictive signal. The cross-validation
 curve, computed on the training data only, shows how accuracy changes as more components are kept.</p>
 <div class="figs"><figure><img src="figures/G_PC1_PC2_scatter.png" data-dark="figures/dark/G_PC1_PC2_scatter.png" alt="PC1 against PC2" loading="lazy"><figcaption>Part G: training buildings in the PC1–PC2 plane.</figcaption></figure>
 <figure><img src="figures/H_cv_rmse_vs_k.png" data-dark="figures/dark/H_cv_rmse_vs_k.png" alt="CV RMSE against k" loading="lazy"><figcaption>Part H: 5-fold cross-validated RMSE against k, training data only.</figcaption></figure></div>
-<div class="step-foot no-print"><button type="button" class="link" data-goto="pca/k">← How many components?</button><span></span></div></section></div></div></section><section class="tabpanel" role="tabpanel" id="panel-stress" aria-labelledby="t-stress" data-tab="stress" hidden><div class="wrap"><div class="panel-head"><h2>Stress-testing the assumptions</h2><p class="lead">Least squares makes assumptions. Each step below violates one of them and shows the effect on fit quality, residuals and component choice.</p></div><div class="stepper" data-group="stress"><ol class="steps no-print" role="tablist" aria-label="Stress tests"><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-stress-noise" data-step="noise" aria-controls="p-stress-noise" aria-selected="true" tabindex="0"><span class="n">01</span>Noise &amp; outliers</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-stress-extrap" data-step="extrap" aria-controls="p-stress-extrap" aria-selected="false" tabindex="-1"><span class="n">02</span>Extrapolation</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-stress-nonlin" data-step="nonlin" aria-controls="p-stress-nonlin" aria-selected="false" tabindex="-1"><span class="n">03</span>Non-linearity</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-stress-collinear" data-step="collinear" aria-controls="p-stress-collinear" aria-selected="false" tabindex="-1"><span class="n">04</span>Collinearity</button></li></ol><section class="step" role="tabpanel" id="p-stress-noise" aria-labelledby="s-stress-noise" data-step="noise"><div class="step-h"><span class="step-n">01 / 04</span><h3>Noise &amp; outliers</h3><span class="tags"><span class="tag">Interactive</span><span class="tag">Refit in browser</span><span class="tag">Assumption: clean labels</span></span></div>
+<div class="step-foot no-print"><button type="button" class="link" data-goto="pca/k">← How many components?</button><span></span></div></section></div></div></section><section class="tabpanel" role="tabpanel" id="panel-stress" aria-labelledby="t-stress" data-tab="stress" hidden><div class="wrap"><div class="panel-head"><h2>Stress-testing the assumptions</h2><p class="lead">Least squares makes assumptions. Each step below violates one of them and shows the effect on fit quality, residuals and component choice.</p></div><div class="stepper" data-group="stress"><ol class="steps no-print" role="tablist" aria-label="Stress tests"><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-stress-noise" data-step="noise" aria-controls="p-stress-noise" aria-selected="true" tabindex="0"><span class="n">01</span>Noise &amp; outliers</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-stress-extrap" data-step="extrap" aria-controls="p-stress-extrap" aria-selected="false" tabindex="-1"><span class="n">02</span>Extrapolation</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-stress-nonlin" data-step="nonlin" aria-controls="p-stress-nonlin" aria-selected="false" tabindex="-1"><span class="n">03</span>Non-linearity</button></li><li role="presentation"><button type="button" role="tab" class="step-btn" id="s-stress-collinear" data-step="collinear" aria-controls="p-stress-collinear" aria-selected="false" tabindex="-1"><span class="n">04</span>Collinearity</button></li></ol><section class="step" role="tabpanel" id="p-stress-noise" aria-labelledby="s-stress-noise" data-step="noise"><div class="step-h"><span class="step-n">01 / 04</span><h3>Noise &amp; outliers</h3><span class="tags"><span class="tag t-live">Interactive</span><span class="tag t-live">Refit in browser</span><span class="tag t-assume">Assumption: clean labels</span></span></div>
 <p class="lead">Corrupt the training data and refit the whole pipeline in your browser: μ, σ, the covariance matrix, its eigenvectors, the
 95 % rule and both sets of coefficients. The 154 test buildings stay clean, so the table shows exactly what the damage costs.</p>
 <div class="presets"><span class="muted">Presets</span>
@@ -373,7 +467,7 @@ curve, computed on the training data only, shows how accuracy changes as more co
   <p class="muted small">Surface, wall and roof area share one exact dependence, so their three coefficients are not identifiable on clean
   data; the minimum-norm solution is shown. A typo in one of them breaks the dependence and lets the three swing freely.</p></div>
 </div>
-<div class="step-foot no-print"><span></span><button type="button" class="link" data-goto="stress/extrap">Extrapolation →</button></div></section><section class="step" role="tabpanel" id="p-stress-extrap" aria-labelledby="s-stress-extrap" data-step="extrap" hidden><div class="step-h"><span class="step-n">02 / 04</span><h3>Extrapolation</h3><span class="tags"><span class="tag">Interactive</span><span class="tag">Assumption: inside the data</span></span></div>
+<div class="step-foot no-print"><span></span><button type="button" class="link" data-goto="stress/extrap">Extrapolation →</button></div></section><section class="step" role="tabpanel" id="p-stress-extrap" aria-labelledby="s-stress-extrap" data-step="extrap" hidden><div class="step-h"><span class="step-n">02 / 04</span><h3>Extrapolation</h3><span class="tags"><span class="tag t-live">Interactive</span><span class="tag t-assume">Assumption: inside the data</span></span></div>
 <p class="lead">A linear model has no idea where its data ended. Pick a feature and sweep it far beyond the training range while the
 other seven stay at the training average.</p>
 <div class="controls"><label><span class="ctl-name">Feature</span><select id="ex-f"></select></label></div>
@@ -383,7 +477,7 @@ other seven stay at the training average.</p>
 <span><span class="swatch" style="background:var(--panel);border:1px solid var(--grid)"></span>training range</span></div>
 <dl class="readout" id="ex-read"></dl>
 <p class="verdict" id="ex-note"></p>
-<div class="step-foot no-print"><button type="button" class="link" data-goto="stress/noise">← Noise &amp; outliers</button><button type="button" class="link" data-goto="stress/nonlin">Non-linearity →</button></div></section><section class="step" role="tabpanel" id="p-stress-nonlin" aria-labelledby="s-stress-nonlin" data-step="nonlin" hidden><div class="step-h"><span class="step-n">03 / 04</span><h3>Non-linearity</h3><span class="tags"><span class="tag">Interactive</span><span class="tag">Assumption: linear effects</span></span></div>
+<div class="step-foot no-print"><button type="button" class="link" data-goto="stress/noise">← Noise &amp; outliers</button><button type="button" class="link" data-goto="stress/nonlin">Non-linearity →</button></div></section><section class="step" role="tabpanel" id="p-stress-nonlin" aria-labelledby="s-stress-nonlin" data-step="nonlin" hidden><div class="step-h"><span class="step-n">03 / 04</span><h3>Non-linearity</h3><span class="tags"><span class="tag t-live">Interactive</span><span class="tag t-assume">Assumption: linear effects</span></span></div>
 <p class="lead">If the true relationship were linear, the residuals would scatter evenly around zero at every value of every feature.
 Here each dot is a residual and the dark line joins the mean residual of each group of buildings that share a feature value.</p>
 <div class="controls"><label><span class="ctl-name">Feature</span><select id="nl-f"></select></label>
@@ -394,7 +488,7 @@ Here each dot is a residual and the dark line joins the mean residual of each gr
 <div class="plot" id="nl-plot"></div>
 <p class="verdict" id="nl-say"></p>
 <div class="table-wrap"><table class="num auto" id="nl-table"></table></div>
-<div class="step-foot no-print"><button type="button" class="link" data-goto="stress/extrap">← Extrapolation</button><button type="button" class="link" data-goto="stress/collinear">Collinearity →</button></div></section><section class="step" role="tabpanel" id="p-stress-collinear" aria-labelledby="s-stress-collinear" data-step="collinear" hidden><div class="step-h"><span class="step-n">04 / 04</span><h3>Collinearity</h3><span class="tags"><span class="tag">Interactive</span><span class="tag">rank(X) = 7</span><span class="tag">Part C–E</span></span></div>
+<div class="step-foot no-print"><button type="button" class="link" data-goto="stress/extrap">← Extrapolation</button><button type="button" class="link" data-goto="stress/collinear">Collinearity →</button></div></section><section class="step" role="tabpanel" id="p-stress-collinear" aria-labelledby="s-stress-collinear" data-step="collinear" hidden><div class="step-h"><span class="step-n">04 / 04</span><h3>Collinearity</h3><span class="tags"><span class="tag t-live">Interactive</span><span class="tag t-math">rank(X) = 7</span><span class="tag">Part C–E</span></span></div>
 <p class="lead">In this data set surface area = wall area + 2 × roof area for every building, so one column of X is a combination of two
 others and XᵀX is singular. Below, that identity is broken by a tiny random error ε in surface area, and the normal equations are solved
 directly, with no SVD and no regularisation.</p>
@@ -2256,7 +2350,7 @@ const DLF = F.map((f, j) => {
 const DL = {f: 0, h0: 0, h1: 0, res: true, ls: false};
 let DLG = null;                                       // geometry of the last drawn plot, for dragging
 const dlLine = () => { const d = DLF[DL.f], b = (DL.h1 - DL.h0) / (d.hi - d.lo); return {b, a: DL.h0 - b * d.lo}; };
-function dlReset() { const d = DLF[DL.f]; DL.h0 = DL.h1 = +d.yb.toFixed(2); }
+function dlReset() { const d = DLF[DL.f]; DL.h0 = DL.h1 = d.yb; }
 function dlSnap() { const d = DLF[DL.f]; DL.h0 = d.b0 + d.b1 * d.lo; DL.h1 = d.b0 + d.b1 * d.hi; }
 
 function renderDraw() {
@@ -2295,7 +2389,7 @@ function renderDraw() {
   const ratio = ssr / ssrLS;
   $("#dl-verdict").innerHTML = ratio < 1.0005
     ? `This is the least-squares line for ${F[DL.f].label.toLowerCase()}: no other straight line has a smaller squared error on these ${d.n} buildings.`
-    : r2 < 0 ? `This line is worse than predicting the average (${fmt(d.yb, 2)} kWh/m²) for every building: R² is below zero.`
+    : r2 < -5e-4 ? `This line is worse than predicting the average (${fmt(d.yb, 2)} kWh/m²) for every building: R² is below zero.`
     : `Your squared error is <strong>${fmtN(ratio, 2)} ×</strong> the smallest one a straight line can reach with this feature.`;
 
   // step 03: R² decomposition and the normal equations, from the same line

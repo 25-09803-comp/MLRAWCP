@@ -2,7 +2,7 @@
 
 Predict the heating load (kWh/m²) of a residential building from 8 design parameters using OLS on standardized features and on a PCA-reduced eigenbasis.
 
-**▶ [Open the app and the full report](https://25-09803-comp.github.io/MLRACP/)**: try the model on any building,
+**▶ [Open the app and the full report](https://25-09803-comp.github.io/MLRAWCP/)**: try the model on any building,
 then read every step (Parts A–H) as code, output and charts.
 
 ## Data
